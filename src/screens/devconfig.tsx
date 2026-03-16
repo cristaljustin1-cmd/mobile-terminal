@@ -3,8 +3,7 @@ import { View, Text, TouchableOpacity, Image, ScrollView, Alert } from 'react-na
 import { styles } from '../styles/devconfig';
 import { AppInput } from '../components/AppInput';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { database } from '../model/database';
-import DevConfig from '../model/DevConfig';
+import { whitelistStore } from '../services/whitelist-store.service';
 
 interface DevConfigScreenProps {
   onCancel: () => void;
@@ -18,58 +17,39 @@ const DevConfigScreen = ({ onCancel, onContinue }: DevConfigScreenProps): React.
   const [loading, setLoading] = useState(false);
   const insets = useSafeAreaInsets();
 
-// useEffect(() => {
-//   const loadConfig = async () => {
-//     try {
-//       const collection = database.get<DevConfig>('dev_configs');
-//       const configs = await collection.query().fetch();
-//       if (configs.length > 0) {
-//         const config = configs[0];
-//         setServer(config.server);
-//         setPort(config.port);
-//         setTerminalCode(config.terminalCode);
-//       }
-//     } catch (error) {
-//       console.error('Failed to load config:', error);
-//     }
-//   };
-//   loadConfig();
-// }, []);
+  // Load saved config on mount
+  useEffect(() => {
+    const loadConfig = async () => {
+      try {
+        const config = await whitelistStore.getDevConfig();
+        if (config.server) setServer(config.server);
+        if (config.terminalCode) setTerminalCode(config.terminalCode);
+      } catch (error) {
+        console.error('Failed to load config:', error);
+      }
+    };
+    loadConfig();
+  }, []);
 
   const handleContinue = async (): Promise<void> => {
-  if (!server.trim() || !port.trim() || !terminalCode.trim()) {
-    Alert.alert('Missing Fields', 'Please fill in all fields.');
-    return;
-  }
-
-  setLoading(true);
-  try {
-    const collection = database.get<DevConfig>('dev_configs');
-    const configs = await collection.query().fetch();
-
-    if (configs.length === 0) {
-      Alert.alert('Error', 'No configuration found in database.');
-      return; // ← was missing proper return before
+    if (!server.trim() || !port.trim() || !terminalCode.trim()) {
+      Alert.alert('Missing Fields', 'Please fill in all fields.');
+      return;
     }
 
-    const saved = configs[0];
-    const isMatch =
-      saved.server === server.trim() &&
-      saved.port === port.trim() &&
-      saved.terminalCode === terminalCode.trim();
-
-    if (isMatch) {
-      onContinue(); // ← only reaches here if ALL THREE fields match
-    } else {
-      Alert.alert('Invalid Config', 'The configuration you entered is incorrect.');
+    setLoading(true);
+    try {
+      // Save server and terminalCode to AsyncStorage
+      await whitelistStore.saveDevConfig(server.trim(), terminalCode.trim(), port.trim());
+      onContinue();
+    } catch (error) {
+      console.error('Config save error:', error);
+      Alert.alert('Error', 'Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
     }
-  } catch (error) {
-    console.error('Config check error:', error);
-    Alert.alert('Error', 'Something went wrong. Please try again.');
-  } finally {
-    setLoading(false); // ← always runs last, doesn't affect flow
-  }
-};
+  };
+
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom }]}>
       {/* Header */}
@@ -84,15 +64,16 @@ const DevConfigScreen = ({ onCancel, onContinue }: DevConfigScreenProps): React.
       <ScrollView style={styles.contentCard} contentContainerStyle={{ flexGrow: 1 }}>
         <AppInput
           label="Server"
-          placeholder="192.168.1.1"
+          placeholder="0.0.0.0"
           value={server}
           onChangeText={setServer}
-          keyboardType="numeric"
+          autoCapitalize="none"
+          autoCorrect={false}
         />
 
         <AppInput
           label="Port"
-          placeholder="8081"
+          placeholder="0"
           value={port}
           onChangeText={setPort}
           keyboardType="numeric"
@@ -100,7 +81,7 @@ const DevConfigScreen = ({ onCancel, onContinue }: DevConfigScreenProps): React.
 
         <AppInput
           label="Terminal Code"
-          placeholder="USM001"
+          placeholder="ABC000"
           value={terminalCode}
           onChangeText={setTerminalCode}
           autoCapitalize="characters"

@@ -6,26 +6,6 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.brandMagenta,
   },
-  header: {
-    height: 120,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.brandMagenta,
-  },
-  logoHeader: {
-    width: 200,
-    height: 40,
-    marginTop: 10,
-    resizeMode: 'contain',
-  },
-  uniText: {
-    color: colors.surface,
-    fontSize: 12,
-    fontWeight: 'bold',
-    marginTop: spacing.small,
-    letterSpacing: 1,
-    textAlign: 'center',
-  },
   content: {
     flex: 1,
     backgroundColor: colors.surface,

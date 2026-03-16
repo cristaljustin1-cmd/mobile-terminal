@@ -18,11 +18,9 @@ const App = (): React.JSX.Element => {
     
     const prepareApp = async () => {
       try {
-        // Initialize the DB and seed data
-        console.log("App started!"); // Test if this appears
+        console.log("App started!");
         await seedDatabase();
-        seedAccessCode('Welcome2026!');
-        seedDevConfig(); 
+        await seedAccessCode('Welcome2026!');
       } catch (e) {
         console.warn("Seeding failed", e);
       }

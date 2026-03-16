@@ -59,7 +59,7 @@ const DevModeScreen = ({ onAuthenticated }: DevModeScreenProps): React.JSX.Eleme
           <TextInput
             testID="devModeAccessInput"
             style={styles.input}
-            placeholder="Welcome2026!"
+            placeholder="Access code"
             placeholderTextColor={colors.textSecondary}
             value={accessCode}
             onChangeText={setAccessCode}

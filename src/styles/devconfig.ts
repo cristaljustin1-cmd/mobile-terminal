@@ -7,23 +7,23 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.brandMagenta, 
   },
   header: {
-    height: 120,
+    height: 137,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: colors.brandMagenta,
   },
   logo: {
-    width: 200,
-    height: 40,
-    marginTop: 10,
+    width: 210,
+    height: 47,
+    marginTop: 30,
     resizeMode: 'contain',
   },
   headerText: {
     color: colors.surface,
     fontSize: 14,
     fontWeight: 'bold',
-    marginTop: spacing.small,
     letterSpacing: 1,
+    textAlign: 'center',
   },
   contentCard: {
     flex: 1,

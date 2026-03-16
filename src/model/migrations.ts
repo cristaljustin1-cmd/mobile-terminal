@@ -1,4 +1,4 @@
-import { schemaMigrations, createTable, addColumns } from '@nozbe/watermelondb/Schema/migrations';
+import { schemaMigrations, createTable } from '@nozbe/watermelondb/Schema/migrations';
 
 export const migrations = schemaMigrations({
   migrations: [
@@ -24,12 +24,24 @@ export const migrations = schemaMigrations({
       ],
     },
     {
-      toVersion: 3, // ← NEW migration
+      toVersion: 3,
+      steps: [],
+    },
+    {
+      toVersion: 4,
+      steps: [],
+    },
+    {
+      toVersion: 5,
       steps: [
-        addColumns({
-          table: 'whitelist',
+        createTable({
+          name: 'whitelist',
           columns: [
-            { name: 'card_uid', type: 'string' }, // ← NEW
+            { name: 'card_serial', type: 'string', isIndexed: true },
+            { name: 'id_number', type: 'string' },
+            { name: 'expiry_date', type: 'string' },
+            { name: 'ds_action', type: 'string' },
+            { name: 'data_sync_id', type: 'number' },
           ],
         }),
       ],

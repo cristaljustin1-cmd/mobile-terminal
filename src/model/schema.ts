@@ -1,24 +1,8 @@
 import { appSchema, tableSchema } from '@nozbe/watermelondb';
 
 export default appSchema({
-  version: 3,
+  version: 5,
   tables: [
-    tableSchema({
-      name: 'whitelist',
-      columns: [
-        { name: 'student_id', type: 'string' },
-        { name: 'full_name', type: 'string' },
-        { name: 'status', type: 'string' }, 
-      ],
-    }),
-    tableSchema({
-      name: 'timekeeping_logs',
-      columns: [
-        { name: 'student_id', type: 'string' },
-        { name: 'log_type', type: 'string' }, 
-        { name: 'created_at', type: 'number' },
-      ],
-    }),
     tableSchema({
       name: 'access_codes',
       columns: [
@@ -26,7 +10,6 @@ export default appSchema({
         { name: 'created_at', type: 'number' },
       ],
     }),
-
     tableSchema({
       name: 'dev_configs',
       columns: [
@@ -36,16 +19,15 @@ export default appSchema({
         { name: 'updated_at', type: 'number' },
       ],
     }),
-
     tableSchema({
-  name: 'whitelist',
-  columns: [
-    { name: 'student_id', type: 'string' },
-    { name: 'full_name', type: 'string' },
-    { name: 'status', type: 'string' },
-    { name: 'card_uid', type: 'string' }, // ← NEW
-  ],
-}),
-
+      name: 'whitelist',
+      columns: [
+        { name: 'card_serial', type: 'string', isIndexed: true },
+        { name: 'id_number', type: 'string' },
+        { name: 'expiry_date', type: 'string' },
+        { name: 'ds_action', type: 'string' },
+        { name: 'data_sync_id', type: 'number' },
+      ],
+    }),
   ],
 });

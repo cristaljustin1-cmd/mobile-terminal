@@ -6,6 +6,7 @@ import { database } from '../model/database';
 import Student from '../model/Student';
 import { Q } from '@nozbe/watermelondb';
 import NfcManager, { NfcTech, TagEvent } from 'react-native-nfc-manager';
+import AppHeader from '../components/AppHeader';
 
 type SwipeStatus = 'IDLE' | 'LOG_IN' | 'LOG_OUT' | 'EXPIRED' | 'INVALID' | 'NOT_IN_WHITELIST';
 
@@ -200,10 +201,8 @@ const TimekeepingScreen = ({ onBack }: Props) => {
   // ── Render ────────────────────────────────────────────────────────────────
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom }]}>
-      <View style={styles.header}>
-        <Image source={require('../assets/mycampus_logo.png')} style={styles.logo} />
-        <Text style={styles.uniText}>UNIVERSITY OF SOUTHERN MINDANAO</Text>
-      </View>
+      {/* Header Area */}
+      <AppHeader />
 
       <View style={styles.content}>
         <Text style={styles.title}>Timekeeping</Text>

@@ -3,15 +3,6 @@ import { colors, spacing } from './theme';
 
 export const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.brandMagenta },
-  header: { height: 120, justifyContent: 'center', alignItems: 'center' },
-  logo: { width: 200, height: 40, resizeMode: 'contain', marginTop: 10, },
-  uniText: { color: colors.surface,
-    fontSize: 12,
-    fontWeight: 'bold',
-    marginTop: spacing.small,
-    letterSpacing: 1,
-    textAlign: 'center',
-  },
   content: {
     flex: 1,
     backgroundColor: 'white',

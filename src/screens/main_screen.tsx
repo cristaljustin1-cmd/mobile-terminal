@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, Image, TouchableOpacity, Platform} from 'react-native';
 import { styles } from '../styles/main_screen';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import AppHeader from '../components/AppHeader';
 
 // Define the props for the Main Screen
 interface MainScreenProps {
@@ -48,14 +49,8 @@ const MainScreen = ({ onOpenWhitelist, onOpenTimekeeping, onOpenOfflineLogs }: M
 
   return (
     <View style={[styles.container, {paddingBottom: insets.bottom}]}>
-      {/* Header Section */}
-      <View style={styles.header}>
-        <Image 
-          source={require('../assets/mycampus_logo.png')} 
-          style={styles.logoHeader} 
-        />
-        <Text style={styles.universityText}>UNIVERSITY OF SOUTHERN MINDANAO</Text>
-      </View>
+      {/* Header Area */}
+      <AppHeader />
 
       {/* Content Section */}
       <View style={styles.contentCard}>
@@ -93,9 +88,10 @@ const MainScreen = ({ onOpenWhitelist, onOpenTimekeeping, onOpenOfflineLogs }: M
         }>
         <View style={styles.statusContainer}>
           <View style={styles.statusDot} />
-          <Text style={{ fontSize: 12 }}>Online  192.168.12.216</Text>
+          <Text style={styles.statusText}>Online</Text>
+          <Text style={styles.serverText}>192.168.12.216 </Text>
         </View>
-        <Text style={{ fontSize: 12, color: '#999' }}>V2.0.0.0</Text>
+        <Text style={styles.versionText}>V2.0.0.0</Text>
       </View>
     </View>
   );
